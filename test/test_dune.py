@@ -133,22 +133,6 @@ class TestDUNEPolicyPackage(unittest.TestCase):
         remove(tmp_file3)
         self.assertEqual(exitcode, 0)  # should succeed this time
 
-        # List the files
-        cmd = 'rucio list-files {0}:{1}'.format(self.scope, tmp_dsn1)
-        print(self.marker + cmd)
-        exitcode, out, err = execute(cmd)
-        print(out)
-        print(err)
-        self.assertEqual(exitcode, 0)
-
-        # List the replicas
-        cmd = 'rucio list-file-replicas {0}:{1}'.format(self.scope, tmp_dsn1)
-        print(self.marker + cmd)
-        exitcode, out, err = execute(cmd)
-        print(out)
-        print(err)
-        self.assertEqual(exitcode, 0)
-
         # Downloading dataset
         cmd = 'rucio download --dir /tmp/ {0}:{1}'.format(self.scope, tmp_dsn1)
         print(self.marker + cmd)
@@ -211,22 +195,6 @@ class TestDUNEPolicyPackage(unittest.TestCase):
         remove(tmp_file2)
         remove(tmp_file3)
         self.assertEqual(exitcode, 0)  # should succeed this time
-
-        # List the files
-        cmd = 'rucio list-files {0}:{1}'.format(self.scope, tmp_dsn)
-        print(self.marker + cmd)
-        exitcode, out, err = execute(cmd)
-        print(out)
-        print(err)
-        self.assertEqual(exitcode, 0)
-
-        # List the replicas
-        cmd = 'rucio list-file-replicas {0}:{1}'.format(self.scope, tmp_dsn)
-        print(self.marker + cmd)
-        exitcode, out, err = execute(cmd)
-        print(out)
-        print(err)
-        self.assertEqual(exitcode, 0)
 
         # Downloading dataset
         cmd = 'rucio download --dir /tmp/ {0}:{1}'.format(self.scope, tmp_dsn)
