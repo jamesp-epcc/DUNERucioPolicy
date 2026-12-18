@@ -86,7 +86,6 @@ class TestDUNEPolicyPackage(unittest.TestCase):
         self.generated_file_dids = []
         self.generated_dataset_dids = []
 
-    #@pytest.mark.xfail(reason="Rucio bug #8860 means rucio upload always returns exit code 0")
     def test_dataset_permissions(self):
         """DUNE(PERMISSION): rucio upload dataset with and without MetaCat entries"""
         if self.rse is None:
@@ -153,7 +152,6 @@ class TestDUNEPolicyPackage(unittest.TestCase):
         self.generated_file_dids += [ file_did1, file_did2, file_did3 ]
         self.generated_dataset_dids += [ dataset_did1, dataset_did2 ]
 
-    #@pytest.mark.xfail(reason="Rucio bug #8860 means rucio upload always returns exit code 0")
     def test_file_permissions(self):
         """DUNE(PERMISSION): rucio upload files with and without MetaCat entries"""
         if self.rse is None:
